@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — every pre-token protocol, ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="orb" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tag">Which protocol is worth farming next — and what to do about it.</p>
+    </div>
+  </div>
+  <div class="meta">
+    <p>Snapshot <strong id="asof">—</strong> · <span id="protoCount">—</span> protocols · Model <strong id="modelVer">radar-2</strong></p>
+    <p class="fine">Implied values are this entry's own claim, fitted from the snapshot. “Records no token” means the record carries none — it is not proof a token does not exist.</p>
+  </div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+<section class="integrity" id="integrity" aria-label="Self-checks"></section>
+
+<section class="controls" aria-label="Filters">
+  <label>Search <input id="q" type="search" placeholder="Name or slug…" autocomplete="off"></label>
+  <label>Lane
+    <select id="lane">
+      <option value="all">All lanes</option>
+      <option value="launch">Launch candidates (watchlist + early + below-floor)</option>
+      <option value="watchlist">Watchlist — the forty</option>
+      <option value="early">Early giants</option>
+      <option value="below-floor">Below the floor</option>
+      <option value="excluded">Excluded shapes</option>
+      <option value="trading">Already trading</option>
+    </select>
+  </label>
+  <label>Category <select id="cat"><option value="all">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="all">All chains</option></select></label>
+  <label>Status
+    <select id="status">
+      <option value="all">Pre-token + trading</option>
+      <option value="pre-token">Pre-token only</option>
+      <option value="trading">Trading only</option>
+    </select>
+  </label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Rank (implied value)</option>
+      <option value="tvl">TVL, high to low</option>
+      <option value="growth">7-day growth</option>
+      <option value="odds">Launch odds</option>
+      <option value="age">Age, oldest first</option>
+    </select>
+  </label>
+</section>
+
+<p class="count" id="count">—</p>
+
+<section id="detail" class="detail" hidden aria-label="Protocol detail"></section>
+
+<main>
+  <table id="board">
+    <thead>
+      <tr>
+        <th data-k="rank">#</th>
+        <th data-k="name">Protocol</th>
+        <th data-k="lane">Lane</th>
+        <th data-k="category">Category</th>
+        <th data-k="chains">Chains</th>
+        <th data-k="tvl" class="num">TVL</th>
+        <th data-k="growth" class="num">7d</th>
+        <th data-k="age" class="num">Age</th>
+        <th data-k="odds" class="num">Launch odds</th>
+        <th data-k="implied" class="num">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="pager"><button id="more" type="button">Show more rows</button> <span id="shown"></span></p>
+</main>
+
+<section class="method" aria-label="How the value is worked out">
+  <h2>How the value is worked out</h2>
+  <div id="methodBody"></div>
+  <h3>Launch odds — the share of peers that already record a token</h3>
+  <div id="oddsTable"></div>
+  <h3>What the model cannot do</h3>
+  <ul>
+    <li>The fit explains only part of market cap: TVL alone leaves most of the spread unexplained, and the walk-forward test below scores below zero. This board <strong>ranks</strong>; it does not forecast prices.</li>
+    <li>Launch odds count tokens that already trade. A protocol that still records no token after years is a slow launcher by that same record, so odds are capped at 45%.</li>
+    <li>Excluded shapes (exchanges, versioned pools, wrapped / staked products) and protocols whose token already trades carry a token-shaped value on this board, not a launch claim: $1 for trading, 2% of fitted value (capped) for excluded. Their market caps are shown as the market's own numbers.</li>
+    <li>Nothing here predicts whether or when a token is issued. Farm only with money you can afford to lock, and claim only from a link the protocol itself publishes.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Token Radar · model radar-2 · built from one frozen snapshot of 758 protocols. Every figure on this page is computed from that snapshot at build time — no live data, no network, no hand-kept list of names.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
